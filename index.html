@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bar Themed Drinking Slot Machine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+    body {
+      font-family: 'Orbitron', Arial, sans-serif;
+      background: radial-gradient(ellipse at center, #3f2b1b 0%, #19120e 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .machine-container {
+      margin-top: 6vw;
+      padding: 7vw 3vw 4vw 3vw;
+      background: rgba(40, 24, 9, 0.96);
+      border-radius: 40px;
+      box-shadow: 0 10px 40px 0 #140c05, 0 2px 16px #e7b96460, 0 0 0 8px #5e3d1d44 inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 94vw;
+      max-width: 440px;
+      border: 3px solid #e7b964;
+    }
+    h1 {
+      color: #ffef8b;
+      font-size: 2.3em;
+      margin-bottom: 0.2em;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-shadow: 0 2px 12px #f9cd60, 0 0 16px #ffef8b88, 0 0 2px #fff;
+      font-family: 'Orbitron', Arial, sans-serif;
+      text-align: center;
+    }
+    .bar-divider {
+      width: 90%;
+      border: 0;
+      border-top: 2.5px solid #e7b964aa;
+      margin: 1vw 0 3vw 0;
+      box-shadow: 0 1px 8px #f1d68177;
+    }
+    .slots {
+      display: flex;
+      justify-content: center;
+      margin: 3vw 0 6vw 0;
+      width: 100%;
+      gap: 2vw;
+    }
+    .slot {
+      background: linear-gradient(180deg, #4e2f19 0%, #24150c 100%);
+      border: 4px solid #ffef8b;
+      box-shadow: 0 2px 30px 0 #f5d67f38, 0 0 0 7px #e7b96422 inset;
+      border-radius: 18px;
+      min-width: 92px;
+      max-width: 31vw;
+      width: 30vw;
+      min-height: 58px;
+      padding: 12px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.13em, 5vw, 1.5em);
+      font-weight: 700;
+      color: #fff3c8;
+      text-align: center;
+      transition: background 0.12s, box-shadow 0.18s, border-color 0.18s;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      user-select: none;
+      text-shadow: 0 1px 4px #000, 0 0 4px #e7b96499;
+      position: relative;
+      z-index: 1;
+    }
+    .slot:before {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      top: 8px;
+      left: 12%;
+      width: 76%;
+      height: 6px;
+      background: linear-gradient(90deg, #fffde6 0%, #ffef8b 100%);
+      border-radius: 3px;
+      opacity: 0.10;
+    }
+    .slot.active {
+      background: linear-gradient(180deg, #ffe174 0%, #f9a91b 100%);
+      border-color: #ffef8b;
+      color: #b1560f;
+      text-shadow: 0 1px 2px #fffde8, 0 0 8px #ffef8b77;
+      box-shadow: 0 0 24px 0 #ffef8b99, 0 1px 3px #e1a95f66;
+    }
+    .bar-bulb {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #ffe174;
+      box-shadow: 0 0 16px 5px #ffef8b77, 0 0 6px #fff3a1, 0 0 1px #fff;
+      margin: 0 7px;
+      display: inline-block;
+      vertical-align: middle;
+      border: 2px solid #a38a2b;
+      margin-bottom: 5px;
+    }
+    button {
+      font-size: 1.23em;
+      font-weight: 800;
+      padding: 17px 46px;
+      background: linear-gradient(90deg, #f9a91b 30%, #ffe174 90%);
+      color: #ad3a04;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 24px #e7b96490, 0 0 8px #ffef8b88;
+      transition: background 0.16s, box-shadow 0.16s, color 0.13s, transform 0.09s;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 2px #fffde8, 0 0 8px #ffef8b77;
+      margin-top: 2vw;
+      outline: 4px solid #e7b96455;
+      outline-offset: 0;
+      animation: neon-glow 1.6s infinite alternate;
+    }
+    button:active {
+      background: linear-gradient(90deg, #ffe174 30%, #f9a91b 100%);
+      color: #fff;
+      transform: scale(0.97);
+      outline: 4px solid #ffef8baa;
+    }
+    @keyframes neon-glow {
+      from {box-shadow: 0 4px 24px #e7b96490, 0 0 8px #ffef8b88;}
+      to   {box-shadow: 0 4px 32px #fffde8cc, 0 0 16px #ffe174cc;}
+    }
+    p {
+      color: #ffe174;
+      font-size: 1.09em;
+      margin-top: 0;
+      margin-bottom: 1.2em;
+      text-align: center;
+      max-width: 340px;
+      text-shadow: 0 2px 5px #3f2b1b, 0 0 4px #fff9c2;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.25em; }
+      .machine-container { max-width: 99vw; }
+      .slots { gap: 1vw; }
+      .slot { min-width: 66px; font-size: clamp(1em, 4.6vw, 1.19em); }
+      button { font-size: 1.01em; padding: 13px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="machine-container">
+    <div>
+      <span class="bar-bulb"></span>
+      <span class="bar-bulb"></span>
+      <span class="bar-bulb"></span>
+      <span class="bar-bulb"></span>
+      <span class="bar-bulb"></span>
+    </div>
+    <h1>🍺 Bar Slot Machine 🍸</h1>
+    <hr class="bar-divider">
+    <p>Spin for your next party challenge!<br>Drink responsibly. Cheers!</p>
+    <div class="slots">
+      <div class="slot" id="slot1">?</div>
+      <div class="slot" id="slot2">?</div>
+      <div class="slot" id="slot3">?</div>
+    </div>
+    <button id="spinBtn">SPIN!</button>
+  </div>
+  <script>
+    // Left Slot: 20 options
+    const leftOptions = [
+      "pick one to",
+      "left side",
+      "right side",
+      "male",
+      "female",
+      "short hair",
+      "long hair",
+      "sing a song and",
+      "tell a joke and",
+      "say something naughty and",
+      "swap seats with some1 and together",
+      "hug some1 and together",
+      "do a silly dance and pick some1",
+      "high five with people and together",
+      "anyone who laughed",
+      "anyone with a shirt",
+      "the tallest person",
+      "the youngest person",
+      "the person wearing glasses",
+      "⭐️ (anyone you choose)"
+    ];
+
+    // Middle Slot: 10 options (updated)
+    const middleOptions = [
+      "drink 1 sip",
+      "drink 1 shot",
+      "drink 2 sip",
+      "drink 2 shot",
+      "drink 1 glass",
+      "finish your drink",
+      "pour a little",
+      "pour everyone a little",
+      "drink 2 glasses",
+      "⭐️ (double last option!)"
+    ];
+
+    // Right Slot: 15 options
+    const rightOptions = [
+      "of beer",
+      "of vodka",
+      "of wine",
+      "of liquor",
+      "of spirit",
+      "of cocktail",
+      "of special",
+      "of cider",
+      "of gin",
+      "of rum",
+      "of tequila",
+      "of water (stay hydrated!)",
+      "of the mystery drink",
+      "of mixer (juice/cola)",
+      "⭐️ (player’s choice!)"
+    ];
+
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Animate the slots for a spinning effect
+    function spin() {
+      let count = 0;
+      const maxCount = 22;
+      const slotEls = [
+        document.getElementById('slot1'),
+        document.getElementById('slot2'),
+        document.getElementById('slot3')
+      ];
+
+      // Add active class for animation
+      slotEls.forEach(el => el.classList.add('active'));
+
+      const interval = setInterval(() => {
+        slotEls[0].textContent = randomItem(leftOptions);
+        slotEls[1].textContent = randomItem(middleOptions);
+        slotEls[2].textContent = randomItem(rightOptions);
+        count++;
+        if (count > maxCount) {
+          clearInterval(interval);
+          // Final result
+          slotEls[0].textContent = randomItem(leftOptions);
+          slotEls[1].textContent = randomItem(middleOptions);
+          slotEls[2].textContent = randomItem(rightOptions);
+          // Remove animation
+          setTimeout(() => slotEls.forEach(el => el.classList.remove('active')), 350);
+        }
+      }, 75);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('spinBtn').addEventListener('click', spin);
+    });
+  </script>
+</body>
+</html>
